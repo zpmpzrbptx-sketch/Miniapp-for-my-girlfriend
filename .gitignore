@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+miniprogram_npm/
+project.private.config.json
+project.private.config.json.*
+dist/
+build/
+.cache/
+*.log
+.env
+.env.*

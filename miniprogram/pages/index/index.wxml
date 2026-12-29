@@ -1,0 +1,62 @@
+<view class="page">
+<!-- 标题 -->
+  <view class="header">
+    <text class="title">欢迎来到芋泥的小超市</text>
+  </view>
+<!-- 实图容器，滑块设计 -->
+  <swiper
+  class="banner-swiper"
+  indicator-dots="{{true}}"
+  autoplay="{{true}}"
+  interval="3000"
+  duration="500"
+  circular="{{true}}"
+>
+<!-- 容器内容，图片 -->
+<!-- Todo:后续可增加图片数量等 -->
+  <swiper-item>
+    <image
+      class="banner-image"
+      src="/images/banner/banner1.jpg"
+      mode="aspectFill"
+    />
+  </swiper-item>
+
+  <swiper-item>
+    <image
+      class="banner-image"
+      src="/images/banner/banner2.jpg"
+      mode="aspectFill"
+    />
+  </swiper-item>
+
+  <swiper-item>
+    <image
+      class="banner-image"
+      src="/images/banner/banner3.jpg"
+      mode="aspectFill"
+    />
+  </swiper-item>
+</swiper>
+
+  <view class="section-title">需求分类</view>
+
+  <view class="categories">
+    <view class="category">全部</view>
+    <view class="category">服务</view>
+    <view class="category">饮料</view>
+    <view class="category">食物</view>
+  </view>
+
+  <view class="section-title">热门商品</view>
+
+  <view class="product-card">
+    <view class="product-image">🍔</view>
+    <view class="product-info">
+      <text class="product-name">招牌汉堡</text>
+      <text class="product-desc">美味多汁的招牌汉堡</text>
+      <text class="product-price">¥18</text>
+    </view>
+    <button class="add-button">+</button>
+  </view>
+</view>
