@@ -14,9 +14,10 @@ const categories = [
 const products = [
   { id: 1, icon: '☎️', name: '微信语音', desc: '进行一个语音的打', price: 18, category: 'service' },
   { id: 2, icon: '📷', name: '微信视频', desc: '让我们进行线上会面', price: 18, category: 'service' },
-  { id: 3, icon: '🪁', name: '出门玩', desc: '一起出门遛弯逛街叭', price: 18, category: 'service' },
+  { id: 3, icon: '🪁', name: '出门玩', desc: '一起出门遛弯逛街叭', price: 18, category: 'travel' },
   { id: 4, icon: '🍚', name: '来吃饭叭', desc: '并不孤独的美食家们', price: 18, category: 'food' },
-  { id: 5, icon: '🏨', name: "洗浴let's go", desc: '但是真的是洗浴么(?', price: 18, category: 'service' },
+  { id: 5, icon: '🏨', name: "洗浴let's go", desc: '但是真的是洗浴么(?', price: 18, category: 'travel' },
+  { id: 6, icon: '☕️', name: "我要喝小甜水", desc: '给我买(伸手.jpg)', price: 18, category: 'drink' },
 ]
 
 Component({
