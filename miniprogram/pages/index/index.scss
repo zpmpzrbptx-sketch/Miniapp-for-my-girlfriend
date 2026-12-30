@@ -56,9 +56,9 @@ page {
   color: #555;
 }
 
-.category:first-child {
+.category.active {
   color: #fff;
-  background: #ff7043;
+  background: #ce77ee;
 }
 
 .product-card {
@@ -67,6 +67,10 @@ page {
   padding: 24rpx;
   border-radius: 20rpx;
   background: #fff;
+}
+
+.product-card + .product-card {
+  margin-top: 16rpx;
 }
 
 .product-image {
@@ -104,17 +108,76 @@ page {
 
 .product-price {
   margin-top: 16rpx;
-  color: #ff5722;
+  color: #ce77ee;
   font-size: 32rpx;
   font-weight: bold;
 }
 
 .add-button {
-  width: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx !important;
+  min-width: 64rpx;
+  max-width: 64rpx;
   height: 64rpx;
+  min-height: 64rpx;
+  max-height: 64rpx;
+  flex: 0 0 64rpx;
   padding: 0;
+  margin: 0;
+  border: none;
   border-radius: 50%;
   color: #fff;
-  background: #ff7043;
-  line-height: 64rpx;
+  background: #ce77ee;
+  font-size: 44rpx;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.add-symbol {
+  position: relative;
+  top: -2rpx;
+}
+
+.add-button::after {
+  border: none;
+}
+
+.scroll-track {
+  position: fixed;
+  z-index: 10;
+  top: 35%;
+  right: 10rpx;
+  width: 6rpx;
+  height: 180rpx;
+  border-radius: 6rpx;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.scroll-thumb {
+  position: absolute;
+  left: 0;
+  width: 6rpx;
+  height: 48rpx;
+  border-radius: 6rpx;
+  background: #ce77ee;
+}
+
+.back-top {
+  position: fixed;
+  right: 24rpx;
+  bottom: 40rpx;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  color: #fff;
+  background: #ce77ee;
+  box-shadow: 0 6rpx 16rpx rgba(255, 112, 67, 0.28);
+  font-size: 42rpx;
+  line-height: 1;
 }

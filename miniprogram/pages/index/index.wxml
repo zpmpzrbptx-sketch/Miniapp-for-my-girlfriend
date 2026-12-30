@@ -39,24 +39,47 @@
   </swiper-item>
 </swiper>
 
-  <view class="section-title">需求分类</view>
+  <view class="section-title">老大想看点什么呢</view>
 
   <view class="categories">
-    <view class="category">全部</view>
-    <view class="category">服务</view>
-    <view class="category">饮料</view>
-    <view class="category">食物</view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="value"
+      class="category {{activeCategory === item.value ? 'active' : ''}}"
+      data-category="{{item.value}}"
+      bindtap="selectCategory"
+    >
+      {{item.label}}
+    </view>
   </view>
 
   <view class="section-title">热门商品</view>
 
-  <view class="product-card">
-    <view class="product-image">🍔</view>
+  <view
+    wx:for="{{filteredProducts}}"
+    wx:key="id"
+    class="product-card"
+  >
+    <view class="product-image">{{item.icon}}</view>
     <view class="product-info">
-      <text class="product-name">招牌汉堡</text>
-      <text class="product-desc">美味多汁的招牌汉堡</text>
-      <text class="product-price">¥18</text>
+      <text class="product-name">{{item.name}}</text>
+      <text class="product-desc">{{item.desc}}</text>
+      <text class="product-price">¥{{item.price}}</text>
     </view>
-    <button class="add-button">+</button>
+    <view class="add-button"><text class="add-symbol">+</text></view>
   </view>
+
+
+</view>
+
+<view class="scroll-track">
+  <view class="scroll-thumb" style="top: {{scrollThumbTopPx}}px;"></view>
+</view>
+
+<view
+  wx:if="{{showBackTop}}"
+  class="back-top"
+  bindtap="backToTop"
+>
+  ↑
 </view>
