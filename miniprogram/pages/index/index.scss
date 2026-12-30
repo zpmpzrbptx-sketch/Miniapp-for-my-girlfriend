@@ -3,7 +3,7 @@ page {
 }
 
 .page {
-  padding: 32rpx;
+  padding: 32rpx 32rpx 150rpx;
 }
 
 .header {
@@ -167,7 +167,7 @@ page {
 .back-top {
   position: fixed;
   right: 24rpx;
-  bottom: 40rpx;
+  bottom: 160rpx;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -179,5 +179,131 @@ page {
   background: #ce77ee;
   box-shadow: 0 6rpx 16rpx rgba(255, 112, 67, 0.28);
   font-size: 42rpx;
+  line-height: 1;
+}
+
+.sub-page {
+  min-height: 600rpx;
+}
+
+.mood-card,
+.anniversary-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 56rpx 32rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  text-align: center;
+}
+
+.mood-emoji,
+.anniversary-icon {
+  font-size: 88rpx;
+}
+
+.mood-title,
+.anniversary-title {
+  margin-top: 24rpx;
+  color: #333;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.mood-desc,
+.anniversary-desc {
+  margin-top: 18rpx;
+  color: #999;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.anniversary-days {
+  margin-top: 24rpx;
+  color: #ce77ee;
+  font-size: 42rpx;
+  font-weight: bold;
+}
+
+.bottom-nav {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  left: 32rpx;
+  z-index: 20;
+  display: flex;
+  justify-content: space-around;
+  padding: 12rpx 18rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: 56rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10rpx 30rpx rgba(102, 72, 120, 0.18);
+  backdrop-filter: blur(12rpx);
+}
+
+.bottom-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  flex-direction: column;
+  padding: 8rpx 10rpx;
+  border: 1rpx solid transparent;
+  border-radius: 36rpx;
+  color: #999;
+  font-size: 22rpx;
+  transition: all 0.2s ease;
+}
+
+.bottom-tab.active {
+  color: #ce77ee;
+  font-weight: bold;
+  border-color: rgba(206, 119, 238, 0.2);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(238, 211, 248, 0.72)
+  );
+  box-shadow:
+    0 6rpx 14rpx rgba(154, 83, 184, 0.2),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.9),
+    inset 0 -2rpx 4rpx rgba(206, 119, 238, 0.08);
+  backdrop-filter: blur(10rpx);
+}
+
+.bottom-tab-icon {
+  height: 46rpx;
+  font-size: 36rpx;
+  line-height: 46rpx;
+}
+
+.bottom-tab-label {
+  margin-top: 4rpx;
+}
+
+.nav-heart {
+  position: fixed;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  touch-action: none;
+}
+
+.heart-symbol {
+  position: absolute;
+  color: #e35189;
+  font-size: 72px;
+  line-height: 64px;
+  text-shadow: 0 8px 18px rgba(154, 83, 184, 0.32);
+}
+
+.heart-emoji {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  font-size: 25px;
   line-height: 1;
 }

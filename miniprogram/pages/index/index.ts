@@ -20,6 +20,15 @@ const products = [
   { id: 6, icon: '☕️', name: "我要喝小甜水", desc: '给我买(伸手.jpg)', price: 18, category: 'drink' },
 ]
 
+const bottomTabs = [
+  { label: '商品', value: 'products', icon: '🛍️' },
+  { label: '心情', value: 'mood', icon: '💜' },
+  { label: '纪念日', value: 'anniversary', icon: '💌' },
+]
+
+const windowInfo = wx.getSystemInfoSync()
+const heartSizePx = 76
+
 Component({
   data: {
     motto: 'Hello World',
@@ -35,8 +44,36 @@ Component({
     categories,
     activeCategory: 'all',
     filteredProducts: products,
+    bottomTabs,
+    activePage: 'products',
+    anniversaryText: '还没有设置日期',
+    activeEmoji: '🛍️',
+    navCollapsed: false,
+    heartLeftPx: Math.max(windowInfo.windowWidth - heartSizePx - 16, 8),
+    heartTopPx: Math.max(windowInfo.windowHeight - 220, 120),
+    heartStartX: 0,
+    heartStartY: 0,
+    heartStartLeft: 0,
+    heartStartTop: 0,
+    heartMoved: false,
   },
   methods: {
+    onPageTouchMove() {
+      if (!this.data.navCollapsed) {
+        this.setData({ navCollapsed: true })
+      }
+    },
+    switchPage(e: any) {
+      const page = e.currentTarget.dataset.page
+      this.setData({
+        activePage: page,
+        activeEmoji: bottomTabs.find((tab) => tab.value === page)?.icon || '🛍️',
+      })
+      wx.pageScrollTo({
+        scrollTop: 0,
+        duration: 0,
+      })
+    },
     onPageScroll(e: { scrollTop: number }) {
       const windowInfo = wx.getSystemInfoSync()
       const scale = windowInfo.windowWidth / 750
@@ -53,8 +90,44 @@ Component({
         this.setData({
           scrollThumbTopPx: thumbTop,
           showBackTop: e.scrollTop > 300,
+          navCollapsed: e.scrollTop > 80,
         })
       }).exec()
+    },
+    toggleNav() {
+      if (this.data.heartMoved) {
+        this.setData({ heartMoved: false })
+        return
+      }
+
+      this.setData({ navCollapsed: false })
+    },
+    onHeartTouchStart(e: any) {
+      const touch = e.touches[0]
+      this.setData({
+        heartStartX: touch.clientX,
+        heartStartY: touch.clientY,
+        heartStartLeft: this.data.heartLeftPx,
+        heartStartTop: this.data.heartTopPx,
+        heartMoved: false,
+      })
+    },
+    onHeartTouchMove(e: any) {
+      const touch = e.touches[0]
+      const windowSize = wx.getSystemInfoSync()
+      const nextLeft = this.data.heartStartLeft + touch.clientX - this.data.heartStartX
+      const nextTop = this.data.heartStartTop + touch.clientY - this.data.heartStartY
+      const maxLeft = windowSize.windowWidth - heartSizePx
+      const maxTop = windowSize.windowHeight - heartSizePx
+
+      this.setData({
+        heartLeftPx: Math.max(8, Math.min(nextLeft, maxLeft - 8)),
+        heartTopPx: Math.max(8, Math.min(nextTop, maxTop - 8)),
+        heartMoved: true,
+      })
+    },
+    onHeartTouchEnd() {
+      // 保留当前位置，点击时由 toggleNav 负责展开底部栏。
     },
     selectCategory(e: any) {
       const category = e.currentTarget.dataset.category

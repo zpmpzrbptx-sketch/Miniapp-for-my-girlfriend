@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page" bindtouchmove="onPageTouchMove">
 <!-- 标题 -->
   <view class="header">
     <text class="title">欢迎来到芋泥的小超市</text>
@@ -39,6 +39,7 @@
   </swiper-item>
 </swiper>
 
+  <view wx:if="{{activePage === 'products'}}">
   <view class="section-title">老大想看点什么呢</view>
 
   <view class="categories">
@@ -68,7 +69,26 @@
     </view>
     <view class="add-button"><text class="add-symbol">+</text></view>
   </view>
+  </view>
 
+  <view wx:elif="{{activePage === 'mood'}}" class="sub-page">
+    <view class="section-title">今天的心情怎么样呢</view>
+    <view class="mood-card">
+      <text class="mood-emoji">💜</text>
+      <text class="mood-title">希望今天也要开心呀</text>
+      <text class="mood-desc">记录此刻的心情，给平凡的日子留下一点小惊喜。</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{activePage === 'anniversary'}}" class="sub-page">
+    <view class="section-title">我们的纪念日</view>
+    <view class="anniversary-card">
+      <text class="anniversary-icon">💌</text>
+      <text class="anniversary-title">距离下一个纪念日</text>
+      <text class="anniversary-days">{{anniversaryText}}</text>
+      <text class="anniversary-desc">纪念每一个值得记住的日子。</text>
+    </view>
+  </view>
 
 </view>
 
@@ -82,4 +102,30 @@
   bindtap="backToTop"
 >
   ↑
+</view>
+
+<view wx:if="{{!navCollapsed}}" class="bottom-nav">
+  <view
+    wx:for="{{bottomTabs}}"
+    wx:key="value"
+    class="bottom-tab {{activePage === item.value ? 'active' : ''}}"
+    data-page="{{item.value}}"
+    bindtap="switchPage"
+  >
+    <text class="bottom-tab-icon">{{item.icon}}</text>
+    <text class="bottom-tab-label">{{item.label}}</text>
+  </view>
+</view>
+
+<view
+  wx:else
+  class="nav-heart"
+  style="left: {{heartLeftPx}}px; top: {{heartTopPx}}px;"
+  bindtap="toggleNav"
+  bindtouchstart="onHeartTouchStart"
+  bindtouchmove="onHeartTouchMove"
+  bindtouchend="onHeartTouchEnd"
+>
+  <text class="heart-symbol">♥</text>
+  <text class="heart-emoji">{{activeEmoji}}</text>
 </view>
